@@ -23,4 +23,7 @@ public class AppUser
 
     [BsonElement("isActive")]
     public bool IsActive { get; set; } = true;
+      
+    [BsonElement("tenantId")]
+    public string TenantId { get; set; } = default!;
 }

@@ -63,7 +63,14 @@ static async Task SeedAdminUser(IServiceProvider services)
     using var scope = services.CreateScope();
     var repo = scope.ServiceProvider.GetRequiredService<UserRepository>();
     var auth = scope.ServiceProvider.GetRequiredService<AuthService>();
-
+    var tenantColl = scope.ServiceProvider.GetRequiredService<IMongoDatabase>().GetCollection<Tenant>("tenants");
+    var defaultTenant = await tenantColl.Find(t => t.TenantKey == "system").FirstOrDefaultAsync();
+    
+    if (defaultTenant == null)
+    {
+        defaultTenant = new Tenant { Name = "System Tenant", TenantKey = "system" };
+        await tenantColl.InsertOneAsync(defaultTenant);
+    }
     var admin = await repo.GetByUsernameAsync("admin");
     if (admin is not null) return;
 
@@ -75,6 +82,7 @@ static async Task SeedAdminUser(IServiceProvider services)
         PasswordHash = auth.HashPassword(defaultAdminPassword),
         Role = "Admin",
         CreatedAt = DateTime.UtcNow,
+        TenantId = defaultTenant.Id,
         IsActive = true
     });
 

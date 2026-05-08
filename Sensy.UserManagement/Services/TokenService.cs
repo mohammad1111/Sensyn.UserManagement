@@ -26,7 +26,8 @@ public class TokenService
             new Claim(ClaimTypes.Role, user.Role),
             new Claim("userId", user.Id),
             new Claim("username", user.Username),
-            new Claim("role", user.Role)
+            new Claim("role", user.Role),
+            new Claim("tenantId", user.TenantId),
         };
 
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_jwtOptions.SigningKey));
