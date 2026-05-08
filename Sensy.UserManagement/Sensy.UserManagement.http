@@ -1,0 +1,6 @@
+@Sensy.UserManagement_HostAddress = http://localhost:5190
+
+GET {{Sensy.UserManagement_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

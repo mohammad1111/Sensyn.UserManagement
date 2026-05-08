@@ -1,0 +1,174 @@
+﻿## Ignore Visual Studio temporary files, build results, and 
+## user-specific files
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+.idea/
+# .NET Core / .NET 5+ / .NET 10 generated files
+*.filelist
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.userprefs
+*.Cache
+*.dbmdl
+*.pdb
+*.mdb
+*.bak
+*.backup
+*.orig
+*.tmp
+*.g.*
+obj
+bin
+.idea/
+\.idea
+/.idea
+# Global build artifacts
+artifacts/
+slnx.sqlite
+*.gpState
+
+# Visual Studio cache
+.vs/
+.vscode/
+*.vspscc
+*_i.c
+*_p.c
+*_h.h
+UpgradeLog*.XML
+
+# Rider / JetBrains IDEA
+.idea/
+*.sln.iml
+
+# NuGet
+*.nupkg
+*.snupkg
+*.nuspec
+project.lock.json
+# Uncomment if you have project dependencies under source control
+#packages/*
+# except build/, docs/, and src/ folders (NuGet conventions)
+!**/packages/build/
+!**/packages/docs/
+!**/packages/src/
+
+# Enable if you use the NuGet Cache locally
+# ~/.nuget-cache/
+
+# MSBuild generated
+*.builds
+*.props
+*.targets
+
+# ASP.NET and Blazor
+wwwroot/dist/
+wwwroot/build/
+node_modules/
+npm-debug.log*
+yarn-error.log*
+scss-cache/
+.bundle/
+.env
+.env.*
+*.local.json
+
+# Publish output
+publish/
+dist/
+out/
+_AppOffline.htm
+
+# Entity Framework core migrations history / cache
+Migrations/*.sql
+*_SeedData.cs
+*.db
+*.sqlite
+*.sqlite3
+
+# Test results
+TestResults/
+*.coverage
+coverage.json
+*.trx
+*.xml
+
+# User-specific and IDE artifacts
+*.jfm
+*.vssscc
+*.vspscc
+*.user
+*.userosscache
+*.sdf
+*.cache
+*.dbmdl
+
+# OS-specific
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$Recycle.Bin/
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Docker / containers
+docker-compose.override.yml
+**/.dockerignore
+**/Dockerfile*
+
+# Logs and dumps
+*.log
+*.dmp
+*.stackdump
+
+# Temporary files
+*.tmp
+*.temp
+
+# Azure and cloud configs
+*.azure*
+*.publishsettings
+
+# Rider caches
+.idea/.idea.REMOVED
+.idea/caches/
+.idea/lsIndex/
+
+# MAUI / Xamarin
+**/*.xcodeproj
+**/*.xcworkspace
+**/*.xcuserstate
+**/*.apk
+**/*.aab
+**/*.keystore
+**/*.key
+**/*.jks
+
+# Windows Installer files
+*.msi
+*.msm
+*.msp
+*.cab
+
+# Optional: Ignore generated documentation
+docs/generated/
+
+# Optional: Ignore secrets
+secrets.json
+secret.*
+appsettings.Development.json

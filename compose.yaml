@@ -1,0 +1,33 @@
+﻿
+version: '3.8'
+services:
+  mongo:
+    image: mongo:7
+    restart: always
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  sensy.usermanagement:
+    image: sensy.usermanagement
+    build:
+      context: .
+      dockerfile: Sensy.UserManagement/Dockerfile
+    depends_on:
+      - mongo
+    ports:
+      - "8081:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - Mongo__ConnectionString=mongodb://mongo:27017
+      - Mongo__Database=iot_user_management
+      - Mongo__UsersCollection=users
+      - Jwt__Issuer=UserManagement.Api
+      - Jwt__Audience=IoT.Services
+      - Jwt__SigningKey=CHANGE_THIS_TO_A_LONG_RANDOM_SECRET_KEY_32+_CHARS
+      - Jwt__ExpiresMinutes=1440
+
+volumes:
+  mongo_data:
